@@ -13,7 +13,7 @@ function bioHTML(q,st,prof,gas){
   const res=['Silicatos',q.t==='Lava'?'Metales pesados y azufre':'Hierro y níquel'];
   if(q.W>20)res.push('Agua líquida / hielo');if(tier>=3)res.push('Hidrocarburos');if(T<250)res.push('Hielos volátiles');if(prof.mut&&prof.mut.res!=='—')res.push(prof.mut.res);
   h+='<div class="sec">Ambiente</div>'+ROW('Clima dominante',clim)+ROW('Inclinación axial',fmt(prof.tilt)+'° ('+(prof.tilt>25?'estaciones marcadas':prof.tilt>10?'estaciones moderadas':'estaciones suaves')+')')+
-    polarRow(q,prof)+ROW('Radiación UV',(q.O>=15&&'OBAF'.includes(L0))?'Alta (filtrada por ozono)':uv)+(q.moons&&q.moons.length?ROW('Mareas',q.moons.length+' lunas'):'')+
+    polarRow(q,prof)+ROW('Radiación UV',(q.O>=15&&'OBAF'.includes(L0))?'Alta (filtrada por ozono)':uv)+(q.moons&&q.moons.length?ROW('Mareas',q.moons.length+(q.moons.length===1?' luna':' lunas')):'')+
     (st.ocean>4?ROW('Profundidad media del océano',fmt(prof.rel*3.2,1)+' km')+ROW('Salinidad',fmt(prof.sal,1)+' %'):'')+ROW('Recursos',res.join(', '));
   const names=['Sin vida detectada','Microbiana','Vida simple','Biosfera compleja','Biosfera exuberante'];
   h+='<div class="sec">Vida</div>'+ROW('Nivel de vida',names[tier]);

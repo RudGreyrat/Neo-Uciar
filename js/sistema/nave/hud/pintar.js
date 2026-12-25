@@ -11,4 +11,5 @@ let tenue=0;
 function pintaHud(b,cam,dt){
  const fin=vista?1:0;
  if(tenue!==fin){tenue+=Math.sign(fin-tenue)*Math.min(Math.abs(fin-tenue),dt*2);atenuar(tenue)}   // transición de medio segundo
+ const z=document.getElementById('btnHZ');if(z)z.style.visibility=vista?'hidden':'';
  vista?pintaGlobal(cam,dt):pintaOrbita(b)}

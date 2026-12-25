@@ -3,7 +3,7 @@ function buildSystem(s){
   const b=s.binary,sA=s.params.size,sB=b?b.B.params.size:0;
   let clear=1.55*sA,dA=0,dB=0;
   if(b&&b.cfg==='P'){const d=1.2*(sA+sB)+.4,mt=s.M+b.B.M;dA=d*b.B.M/mt;dB=d*s.M/mt;clear=Math.max(dA+1.55*sA,dB+1.55*sB);}
-  const rMin=clear+.7,span=13.5,hzIn=s.hz*.95,hzOut=s.hz*1.37,bl=s.belts||[];
+  const rMin=clear+2,span=24,hzIn=s.hz*.95,hzOut=s.hz*1.37,bl=s.belts||[];
   const arr=s.planets.map(q=>q.a);
   if(!s.isN)arr.push(hzIn,hzOut);
   bl.forEach(x=>arr.push(x.a-x.w/2,x.a+x.w/2));
