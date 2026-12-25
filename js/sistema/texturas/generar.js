@@ -8,9 +8,10 @@ function* genTexGen(q,seed,tier,W=256,H=128,pf){
   else if(MU==='fun'){FO=[130,60,210];GR=[50,210,190];OC0=[40,150,175];}
   else if(MU==='bio'){FO=[20,190,80];GR=[130,255,70];}
   else if(MU==='mag'){OC0=[90,115,235];OC1=[30,30,125];}
+  const ap=gas?null:apariencia(q);if(ap&&ap.acido){OC0=[175,195,60];OC1=[80,100,20];}
   const rc=(RC[q.t]||RC['Rocoso templado']).map(hx),dc=(RC[q.t]&&q.W<8?RC[q.t]:['#c8964a','#f0cf8a']).map(c=>typeof c==='string'?hx(c):c);
   const st={ocean:0,ice:0,tundra:0,desert:0,grass:0,forest:0,rock:0,lava:0};let tw=0;
-  const veg=tier>=2,fq=({arch:3.2,cont:1.2,mont:2.6,coast:3})[S]||2.2,mt=S==='mont'?.45:.65;
+  const veg=tier>=2,fq=({arch:3.2,cont:1.2,mont:2.6,coast:3})[S]||2.2,mt=S==='mont'?.45:ap?ap.montana:.65;
   const gp=gas?GP[q.t].map(hx):null,GEM=[[110,255,230],[255,110,200],[160,140,255]];
   const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
   const vivid=(c,sa,b)=>{const g=(c[0]+c[1]+c[2])/3;return c.map(x=>Math.max(0,Math.min(255,(g+(x-g)*sa)*b)));};
@@ -83,11 +84,12 @@ function* genTexGen(q,seed,tier,W=256,H=128,pf){
           if(MU==='imp'){c=lp(c,[70,60,58],.4);if(Math.abs(n2(xx*3,yy*3,zz*3,4)-.5)<.02){c=[255,110,30];k='lava';}}
           if(MU==='grav')c=lp(c,q.g>1?[255,170,110]:[150,200,255],.15);
         }
+        if(!gas&&q.t!=='Lava')[c,k]=capaGeologia(ap,c,k,Math.max(0,(hm[v*W+u]-sl)/(hmax-sl)),xx,yy,zz,n2);
         if(MU==='mag'){c=lp(c,[120,110,255],.12);if(Math.abs(yy)>.85)c=lp(c,[90,255,170],Math.min(.7,(Math.abs(yy)-.85)*5));}
         c=vivid(c,1.28,1.08);
-        if(q.P>.2&&q.t!=='Lava'){
-          const cn=n2(xx*2.5+9,yy*2.5,zz*2.5+3,4),bad=MU==='tox'||MU==='imp',th=.72-Math.min(.2,q.P*.05)-q.W/100*.08-(bad?.12:0);
-          if(cn>th)c=lp(c,MU==='tox'?[215,225,130]:MU==='imp'?[70,65,65]:[255,255,255],Math.min(.75,(cn-th)*4));
+        if((ap?ap.nubes:q.P>.2)&&q.t!=='Lava'){
+          const cn=n2(xx*2.5+9,yy*2.5,zz*2.5+3,4),bad=MU==='tox'||MU==='imp',th=(ap?.8-ap.nubes*.32:.72-Math.min(.2,q.P*.05)-q.W/100*.08)-(bad?.12:0);
+          if(cn>th)c=lp(c,MU==='tox'?[215,225,130]:MU==='imp'?[70,65,65]:ap?ap.colorNube:[255,255,255],Math.min(.75,(cn-th)*4));
         }
       }
       const o=(v*W+u)*4;data[o]=c[0];data[o+1]=c[1];data[o+2]=c[2];data[o+3]=255;

@@ -4,4 +4,5 @@ function planetView(q,src){
   return {pre:'<canvas id="mCanvas" width="300" height="220" style="display:block;margin:0 auto 6px;max-width:100%"></canvas><div style="display:flex;gap:8px;justify-content:center;margin-bottom:6px"><button data-view style="'+b+'">Globo / mapa</button><button data-regen style="'+b+'">Regenerar terreno</button></div>',
     post:subHTML(src.prof)+ringHTML(q,src.prof)+bioHTML(q,tex.st,src.prof,!PT[q.t].rock),start:()=>startPreview(tex,q,src.prof.ring)};
 }
-const moonQ=m=>m.viva?({t:'Rocoso templado',T:m.T,P:1,O:15,W:40,g:m.g/9.81,R:m.R/6371,rings:false,moons:[]}):({t:m.t==='Helada'?'Helado':m.t==='Volcánica'?'Lava':'Rocoso estéril',T:m.T,P:m.atm[0]==='D'?1.5:0,O:0,W:m.t==='Helada'?50:0,g:m.g/9.81,R:m.R/6371,rings:false,moons:[]});
+const moonQ=m=>({...aspectoLuna(m),luna:m});
+const aspectoLuna=m=>m.viva?({t:'Rocoso templado',T:m.T,P:1,O:15,W:40,g:m.g/9.81,R:m.R/6371,rings:false,moons:[]}):({t:m.t==='Helada'?'Helado':m.t==='Volcánica'?'Lava':'Rocoso estéril',T:m.T,P:m.atm[0]==='D'?1.5:0,O:0,W:m.t==='Helada'?50:0,g:m.g/9.81,R:m.R/6371,rings:false,moons:[]});
