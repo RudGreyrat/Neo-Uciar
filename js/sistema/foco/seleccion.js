@@ -6,6 +6,7 @@ function pickAt(cx,cy){
   const test=(wp,i,j,pen)=>{_v.copy(wp).project(camera);if(_v.z>1)return;
     const d=Math.hypot((_v.x+1)/2*rect.width-x,(1-_v.y)/2*rect.height-y)+pen;if(d<bd){bd=d;best={i,j};}};
   planetData.forEach((p,i)=>{test(p.wp,i,-1,0);p.moons.forEach((m,j)=>{if(m.holder.visible)test(m.wp,i,j,4);});});
+  if(vuelo){if(!vista&&!viaje)fijarDestino(best);return;}
   if(best){setFocus(best.j>=0?{kind:'moon',i:best.i,j:best.j}:{kind:'planet',i:best.i});return;}
   _rc.setFromCamera({x:x/rect.width*2-1,y:-(y/rect.height)*2+1},camera);
   const hit=_rc.intersectObjects([coreMesh,chromoMesh].concat(current.binary?[coreMesh2,chromoMesh2]:[]));

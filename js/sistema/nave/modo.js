@@ -1,4 +1,4 @@
-function modo(on){if(!on){viaje=null;cerrar(false);soloVuelo(true);hud.style.display='none'}vuelo=parent.piloto=on;palanca.ver(on);nave.visible=on;controls.enabled=!on;btn.textContent=on?'Salir de la nave':'Pilotar';
+function modo(on){if(!on){viaje=null;fijarDestino(null);cerrar(false);soloVuelo(true);hud.style.display='none'}vuelo=parent.piloto=on;palanca.ver(on);nave.visible=on;controls.enabled=!on;btn.textContent=on?'Salir de la nave':'Pilotar';
  if(on){camera.near=.0005;scene.updateMatrixWorld(true);
   // aparece junto a un planeta, para que se note la escala
   const pl=[...planetData].sort((a,b)=>b.rad-a.rad)[0];ref=pl?{o:pl.holder,p:pl.wp.clone()}:null;v=0;

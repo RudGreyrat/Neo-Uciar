@@ -8,7 +8,9 @@ hoja.addEventListener('click',e=>{const r=e.target.closest('[data-pi]');if(!r||!
  destino(+r.dataset.pi,r.dataset.mj===undefined?-1:+r.dataset.mj)},true);
 return{ficha,hoja}}
 
-let viaje=null;
+let viaje=null,dest=null;
+// pilotando: el clic fija el destino (o lo quita si cae en el vacío)
+function fijarDestino(d){dest=d;ficha.textContent=d?'Saltar a '+(d.j<0?pname(d.i):mname(d.i,d.j)):'Acceder'}
 const cuerpoDe=(i,j)=>cuerpos().find(c=>c.pi===i&&(j<0?c.pri===2:c.pri===3&&c.pj===j));
 // punto junto al cuerpo, por el lado que ilumina su estrella
 const llegada=b=>b.pos.clone().add(b.pos.clone().negate().normalize().applyAxisAngle(new T.Vector3(0,1,0),1).setLength(b.r*1.08));
@@ -19,8 +21,8 @@ function acceder(){
  if(!vuelo){if(fcs&&fcs.kind!=='star')destino(fcs.i,fcs.kind==='moon'?fcs.j:-1);
   else ficha.textContent=hoja.classList.toggle('ver')?'Cerrar':'Acceder';return}
  // pilotando: el cuerpo de la zona actual o, en espacio abierto, el planeta más cercano
- const l=cuerpos(),d=c=>c.pos.distanceTo(nave.position),b=l.find(c=>ref&&c.o===ref.o&&c.pri>1)||l.filter(c=>c.pri===2).sort((a,c)=>d(a)-d(c))[0];
- if(!b)return;viaje={o:b.o,p0:nave.position.clone(),t0:performance.now()};
+ const l=cuerpos(),d=c=>c.pos.distanceTo(nave.position),b=(dest&&cuerpoDe(dest.i,dest.j))||l.find(c=>ref&&c.o===ref.o&&c.pri>1)||l.filter(c=>c.pri===2).sort((a,c)=>d(a)-d(c))[0];
+ if(!b)return;fijarDestino(null);viaje={o:b.o,p0:nave.position.clone(),t0:performance.now()};
  hoja.classList.remove('ver');soloVuelo(false);hud.style.display='none'}
 // un segundo de vuelo automático con los motores a fondo
 function viajar(cer,cam){const b=cuerpos().find(c=>c.o===viaje.o);if(!b){viaje=null;soloVuelo(true);return}
