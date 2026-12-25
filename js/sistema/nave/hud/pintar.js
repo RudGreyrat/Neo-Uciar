@@ -6,7 +6,7 @@ function atenuar(k){   // k: 0 normal, 1 atenuado del todo
    m.uniforms.uDim=DIM;m.fragmentShader='uniform float uDim;\n'+f.slice(0,n)+(m.transparent?'gl_FragColor*=uDim;':'gl_FragColor.rgb*=uDim;')+'}';m.needsUpdate=true}}
  DIM.value=1-.62*k;
  for(const g of [group,group2]){const d=g.userData.glare;if(d)d.material.opacity=1-.85*k}
- const a=scene.children.find(o=>o.isAmbientLight);if(a)a.intensity=1+.8*k}
+ const a=scene.children.find(o=>o.isAmbientLight);if(a)a.intensity=1+.35*k;sunLight.intensity=(current.binary?1.2:1.7)*(1-.35*k)}
 let tenue=0;
 function pintaHud(b,cam,dt){
  const fin=vista?1:0;

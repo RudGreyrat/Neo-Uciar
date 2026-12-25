@@ -1,8 +1,10 @@
+function entrar(b){vista=b;vista.prev=b.pos.clone();giro=0;v=0;nave.visible=false;soloVuelo(false);hoja.classList.remove('ver');ficha.textContent='Acceder';hud.style.display='none';glob.style.display='block';
+ volver.textContent=vuelo?'Volver a órbita':'Volver al sistema';
+ const i=info(b);cabecera(i);gPie.textContent='Toca un sector para ver sus coordenadas';pestana(i,0)}
 function pintaOrbita(b){
  hud.style.display=!vista&&b?'block':'none';
  if(!b)return;
-  if(b.pri>1&&b.d<b.r*1.12){vista=b;giro=0;v=0;nave.visible=false;soloVuelo(false);hoja.classList.remove('ver');ficha.textContent='Info';hud.style.display='none';glob.style.display='block';
-   const i=info(b);cabecera(i);gPie.textContent='Toca un sector para ver sus coordenadas';pestana(i,0);return}
+  if(b.pri>1&&b.d<b.r*1.12){entrar(b);return}
   const i=info(b),d=b.pos.distanceTo(nave.position);
   if(clave!==i.nombre){clave=i.nombre;hNom.innerHTML='<b style="font-size:16px">'+i.nombre+'</b><br>'+i.tipo.toUpperCase()+' · ÓRBITA';hTel.innerHTML='<b>TELEMETRÍA</b>'+datos(i)}
   hDis.textContent='Distancia orbital: '+num(Math.max(0,d-i.rad)/i.rad*i.km)+' km';
