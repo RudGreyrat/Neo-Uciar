@@ -1,0 +1,11 @@
+window.palanca=(doc,caja)=>{const o={x:0,y:0,gas:false},est=(caja?'position:absolute;':'position:fixed;')+'z-index:4;border-radius:50%;border:1px solid #89a;background:#10132a99;touch-action:none;user-select:none;-webkit-user-select:none;display:none;';
+ const base=doc.createElement('div'),bola=doc.createElement('div'),gas=doc.createElement('div');
+ base.style.cssText=est+'left:14px;bottom:calc(60px + env(safe-area-inset-bottom,0px));width:110px;height:110px';
+ bola.style.cssText='position:absolute;left:33px;top:33px;width:44px;height:44px;border-radius:50%;background:#ffd59a';
+ gas.style.cssText=est+'right:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));width:74px;height:74px;color:#ffd59a;font:600 13px system-ui;text-align:center;line-height:74px';gas.textContent='Acelerar';
+ base.append(bola);(caja||doc.body).append(base,gas);
+ const mueve=e=>{const r=base.getBoundingClientRect();let x=(e.clientX-r.left-55)/44,y=(e.clientY-r.top-55)/44;const m=Math.max(1,Math.hypot(x,y));o.x=x/m;o.y=y/m;bola.style.transform=`translate(${o.x*33}px,${o.y*33}px)`};
+ const suelta=()=>{o.x=o.y=0;bola.style.transform=''};
+ base.onpointerdown=e=>{base.setPointerCapture(e.pointerId);mueve(e)};base.onpointermove=e=>{if(base.hasPointerCapture(e.pointerId))mueve(e)};base.onpointerup=base.onpointercancel=suelta;
+ gas.onpointerdown=e=>{gas.setPointerCapture(e.pointerId);o.gas=true};gas.onpointerup=gas.onpointercancel=()=>o.gas=false;
+ o.ver=on=>{base.style.display=gas.style.display=on?'block':'none';if(!on){suelta();o.gas=false}};return o};

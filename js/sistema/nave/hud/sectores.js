@@ -1,0 +1,2 @@
+const marcas=[[14,-45],[-8,20],[35,110]].map(([la,lo],n)=>{const e=el('position:fixed;z-index:97;transform:translate(-50%,-100%);color:#ffd59a;font:11px system-ui;text-align:center;text-shadow:0 1px 3px #000;white-space:nowrap',glob);e.textContent='Sector '+(n+1)+' ▼';
+ e.onclick=()=>gPie.textContent='Sector '+(n+1)+' · '+Math.abs(la)+'°'+(la<0?'S':'N')+', '+Math.abs(lo)+'°'+(lo<0?'O':'E');const a=la*Math.PI/180,b=lo*Math.PI/180;return{e,v:new THREE.Vector3(Math.cos(a)*Math.cos(b),Math.sin(a),-Math.cos(a)*Math.sin(b))}});

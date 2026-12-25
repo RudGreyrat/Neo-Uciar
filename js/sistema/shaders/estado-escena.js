@@ -1,0 +1,2 @@
+// ---- Three.js ----
+let scene,camera,renderer,controls,group,coreMesh,chromoMesh,coronaMesh,stars,current,isAnimating=true,simTime=0,plasmaSpeed=2,rotSpeed=1,sysGroup,planetData=[],planetPts=null,hzMesh=null,hzOn=false,sysRadius=4,moonPts=null,sunLight,fcs=null,fly=null,group2,coreMesh2,chromoMesh2,coronaMesh2,starsRoot,sunLight2,nebulaMesh,belts=[],binAng=0,starHTML,SL={rB:0,dA:0,dB:0,w:0},fx={belts:true,neb:true,gal:true,stars:true,glare:true,atm:true,shoot:true},bgGroup,bgStars,galGroup,nebGroup,bgToken=0;
