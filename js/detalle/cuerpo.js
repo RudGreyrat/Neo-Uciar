@@ -1,5 +1,5 @@
 // datos derivados de un planeta (q) o de una luna (m), según su estrella y su órbita
-function detalleCuerpo(q,m,nombre){const r=azarEstable(nombre),d=m||q,solido=m||q.P!==null;
+function detalleCuerpo(q,m,nombre){const r=azarEstable(m?'L'+m.dist+'|'+m.R:'P'+q.a+'|'+q.R),d=m||q,solido=m||q.P!==null;
  const g=m?m.g/9.81:q.g,R=m?m.R/6371:q.R,M=m?m.Mk/5.972e24:q.M,T=d.T-273.15;
  // lo que el generador ya decidió (perfil, terreno, vida) manda sobre cualquier valor derivado
  const b=m?moonQ(m):q,pf=d.prof||(d.prof=buildProf(b)),t=pf.tier;
