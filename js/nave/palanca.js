@@ -8,4 +8,16 @@ window.palanca=(doc,caja)=>{const o={x:0,y:0,gas:false},est=(caja?'position:abso
  const suelta=()=>{o.x=o.y=0;bola.style.transform=''};
  base.onpointerdown=e=>{base.setPointerCapture(e.pointerId);mueve(e)};base.onpointermove=e=>{if(base.hasPointerCapture(e.pointerId))mueve(e)};base.onpointerup=base.onpointercancel=suelta;
  gas.onpointerdown=e=>{gas.setPointerCapture(e.pointerId);o.gas=true};gas.onpointerup=gas.onpointercancel=()=>o.gas=false;
- o.ver=on=>{base.style.display=gas.style.display=on?'block':'none';if(!on){suelta();o.gas=false}};return o};
+ // teclado: flechas o WASD giran, espacio acelera, P entra o sale de la nave, Enter entra al sistema
+ const teclas=new Set(),win=doc.defaultView;let activa=false;
+ const DIR={ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0],ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1]};
+ const aplica=()=>{let x=0,y=0;teclas.forEach(k=>{if(DIR[k]){x+=DIR[k][0];y+=DIR[k][1]}});const m=Math.max(1,Math.hypot(x,y));o.x=x/m;o.y=y/m;bola.style.transform=`translate(${o.x*33}px,${o.y*33}px)`;o.gas=teclas.has('Space')};
+ const escribe=e=>e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+ win.addEventListener('keydown',e=>{if(escribe(e))return;
+  if(e.code==='KeyP'){if(!e.repeat&&o.alternar)o.alternar();return}
+  if(!activa)return;
+  if(e.code==='Enter'&&o.entrar){e.preventDefault();if(!e.repeat)o.entrar();return}
+  if(DIR[e.code]||e.code==='Space'){e.preventDefault();teclas.add(e.code);aplica()}});
+ win.addEventListener('keyup',e=>{if(!teclas.delete(e.code))return;e.preventDefault();aplica()});
+ win.addEventListener('blur',()=>{if(teclas.size){teclas.clear();aplica()}});
+ o.ver=on=>{activa=on;base.style.display=gas.style.display=on?'block':'none';if(!on){teclas.clear();suelta();o.gas=false}};return o};

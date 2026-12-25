@@ -5,6 +5,7 @@
  zona.append(img,btn,ent);let rumbo=0,v=0,antes=0,cerca=null;
  btn.onclick=()=>{piloto=!piloto;if(piloto&&zoom<40)zoom=40};
  ent.onclick=()=>{if(cerca)abrirSistema(cerca)};
+ p.alternar=()=>{if($('sistema').hidden&&$('agujero').hidden&&!window.en3d)btn.click()};p.entrar=()=>ent.click();
  const paso=t=>{requestAnimationFrame(paso);const dt=Math.min(.05,(t-antes)/1000);antes=t;
   const ver=piloto&&!window.en3d&&$('sistema').hidden&&$('agujero').hidden;p.ver(ver);$('zooms').style.display=ver?'none':'';img.style.display=ver?'block':'none';btn.textContent=piloto?'Salir de la nave':'Pilotar';
   cerca=ver&&zoom>=10?masCercana(c.clientWidth/2,c.clientHeight/2,46):null;ent.style.display=cerca?'block':'none';

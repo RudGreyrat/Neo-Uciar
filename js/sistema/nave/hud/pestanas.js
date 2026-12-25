@@ -21,7 +21,6 @@ const desglose=h=>'<details style="margin-top:8px"><summary style="cursor:pointe
 const limita=x=>!x.solido?'Sin superficie sólida':x.T>60?'Exceso térmico':x.T<-30?'Frío extremo':x.P<.1?'Falta atmósfera':!x.W?'Falta agua estable':x.volc>60?'Exceso de ceniza volcánica':'Sin limitante grave';
 const barraT=(n,v)=>{v=Math.round(Math.max(0,Math.min(100,v)));return dato(n,v+' %',v>66?'v':v>33?'a':'r')+'<div style="height:5px;border-radius:3px;background:#1c2c44"><div style="width:'+v+'%;height:100%;border-radius:3px;background:'+SEM[v>66?'v':v>33?'a':'r']+'"></div></div>'};
 function extraccion(x){return !x.solido?['Atmosférica','a']:x.volc>60?['Riesgo térmico','r']:x.metales+x.raros>11?['Superficial','v']:['Profunda','a']}
-function mineral(n,v,uso,c){return recurso(n,v,c)+'<div style="font-size:11px;color:#a9bdd3;margin-top:-4px">Pureza '+(v>6.5?'alta':v>3.5?'media':'baja')+' · Uso: '+uso+'</div>'}
 function diagrama(q){const e=Math.min(.9,q.ecc||0),b=34*Math.sqrt(1-e*e);
  return '<svg viewBox="0 0 240 84" style="display:block;width:100%;height:58px"><ellipse cx="120" cy="42" rx="100" ry="'+b+'" fill="none" stroke="#5fd4f0"/><circle cx="'+(120-100*e)+'" cy="42" r="6" fill="#ffd58a"/><circle cx="20" cy="42" r="3" fill="#e6f1fb"/><circle cx="220" cy="42" r="3" fill="#e6f1fb"/></svg>'+dato('Periapsis (más cerca)',num(q.a*(1-e))+' UA')+dato('Apoapsis (más lejos)',num(q.a*(1+e))+' UA')}
 // compara la temperatura real con la que daría solo la luz de la estrella
@@ -31,9 +30,8 @@ function vOrbita(i){const {q,m,x}=i;if(m)return fichaOrbita(q,m,x);
  const s=(q.ecc||0)*3+x.inclinacion/45,residuos=q.rings||(current.belts||[]).some(b=>Math.abs(b.a-q.a)<q.a*.5);
  return diagrama(q)+dato('Coste de llegada',s<.6?'Fácil':s<1.2?'Tenso':'Caro',s<.6?'v':s<1.2?'a':'r')+dato('Día y noche',!x.dia?'Cara fija al sol':x.dia<30?'Rotación rápida':'Exposición larga')+dato('Estabilidad',residuos?'Con residuos o anillos':'Órbita limpia',residuos?'a':'v')
   +nota((q.year>3650?'Año largo: estaciones muy lentas. ':q.year<100?'Año corto: estaciones rápidas. ':'')+porque(q))+desglose(fichaOrbita(q,m,x))}
-function vRecursos(i){const {x}=i,pf=(i.m||i.q).prof,e=extraccion(x),esp=pf.mut&&pf.mut.res!=='—';
- return dato('Extracción',e[0],e[1])+mineral('Metales',x.metales,'casco','#e08a4a')+mineral('Gases',x.gases,'combustible','#55c8f0')+mineral('Elementos raros',x.raros,'comercio','#b6a2f0')
-  +(esp?nota('<b>'+pf.mut.res+'</b> ('+pf.mut.name+'): valor comercial extra.'):'')+(x.volc>60?nota('El calor volcánico exigirá blindaje térmico para extraer.'):'')}
+function vRecursos(i){const {q,m,x}=i,e=extraccion(x);
+ return dato('Extracción',e[0],e[1])+htmlRecursos(recursosCuerpo(q,m),peligros(i)[0])+(x.volc>60?nota('El calor volcánico exigirá blindaje térmico para extraer.'):'')}
 function vLunas(i){const {q}=i;if(!q.moons.length)return nota('Sin satélites detectados.');
  const j=Math.min(lunaSel,q.moons.length-1),l=q.moons[j],g=l.g/9.81,uso=g>.25?'Trampa gravitatoria':l.atm.startsWith('Densa')||l.viva?'Relevo':'Cantera';
  return '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">'+q.moons.map((u,k)=>'<button data-l="'+k+'" style="padding:4px 9px;border-radius:6px;color:#e6f1fb;border:1px solid '+(k===j?'#5fd4f0':'#3d5a78')+';background:'+(k===j?'#123f55':'transparent')+'">'+mname(vista.pi,k)+'</button>').join('')+'</div>'

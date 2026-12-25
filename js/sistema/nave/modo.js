@@ -5,4 +5,4 @@ function modo(on){if(!on){viaje=null;cerrar(false);soloVuelo(true);hud.style.dis
   if(pl){const r=pl.rad*1.17;nave.position.copy(pl.wp).add(c1.set(r*.75,r*.25,r*1.25));c1.copy(pl.wp).sub(nave.position);yaw=Math.atan2(c1.x,c1.z)+.25;pitch=Math.atan2(-c1.y,Math.hypot(c1.x,c1.z))}
   else{nave.position.set(0,.3,3);yaw=Math.PI;pitch=0}}
  else{camera.near=.02;applyVisibility();frameSystem()}
- camera.updateProjectionMatrix()}
+ camera.updateProjectionMatrix();window.focus()}
