@@ -1,11 +1,12 @@
 function pintaOrbita(b){
- hud.style.display=!vista&&b&&b.pri>1?'block':'none';
- if(!b||b.pri<2)return;
-  if(b.d<b.r*1.12){vista=b;giro=0;v=0;nave.visible=false;soloVuelo(false);hoja.classList.remove('ver');ficha.textContent='Info';hud.style.display='none';glob.style.display='block';
+ hud.style.display=!vista&&b?'block':'none';
+ if(!b)return;
+  if(b.pri>1&&b.d<b.r*1.12){vista=b;giro=0;v=0;nave.visible=false;soloVuelo(false);hoja.classList.remove('ver');ficha.textContent='Info';hud.style.display='none';glob.style.display='block';
    const i=info(b);gNom.innerHTML='<b style="font-size:17px">'+i.nombre+'</b><br>'+i.tipo+' · Vista global';gPie.textContent='Toca un sector para ver sus coordenadas';pestana(i,0);return}
   const i=info(b),d=b.pos.distanceTo(nave.position);
   if(clave!==i.nombre){clave=i.nombre;hNom.innerHTML='<b style="font-size:16px">'+i.nombre+'</b><br>'+i.tipo.toUpperCase()+' · ÓRBITA';hTel.innerHTML='<b>TELEMETRÍA</b>'+datos(i)}
-  hDis.textContent='Distancia orbital: '+fmt(Math.max(0,d-i.rad)/i.rad*i.km)+' km';
+  hDis.textContent='Distancia orbital: '+num(Math.max(0,d-i.rad)/i.rad*i.km)+' km';
+  if(b.pri===1){mira.style.display='none';return}
   // marco sobre la luna más cercana
   let j=-1,md=1e9;planetData[b.pi].moons.forEach((m,k)=>{const x=m.wp.distanceTo(nave.position);if(x<md){md=x;j=k}});
   const m=planetData[b.pi].moons[j],s=m&&pant(m.wp);mira.style.display=s?'block':'none';

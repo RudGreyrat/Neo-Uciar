@@ -14,5 +14,5 @@ function renderInfo(s){
    `<div class="sec">Entorno</div>`+R('Distancia',fmt(s.dist)+' años luz')+R('Zona habitable',s.isN?'Ninguna (radiación extrema)':fmt(s.hz*.95,3)+' – '+fmt(s.hz*1.37,3)+' UA')+R('Planetas en órbita',s.planets.length)+
    (full&&s.planets.length?'<div class="sec">Planetas en órbita</div>'+s.planets.map((q,i)=>'<div class="row" style="cursor:pointer" data-pi="'+i+'"><span><span style="color:'+pcol(q)+'">●</span> '+pname(i)+' · '+q.t+' ('+q.prof.sub.name+')'+(q.prof.mut?' ✦':'')+'</span><span>'+fmt(q.a,2)+' UA · '+q.moons.length+' lunas</span></div>').join(''):'')+
    '';
-  document.getElementById('data').innerHTML=binHTML(s)+starHTML(s,true)+extrasHTML(s);
+  document.getElementById('data').innerHTML=binHTML(s)+fichaEstrella(s)+(s.planets.length?'<div class="sec">Planetas en órbita</div>'+s.planets.map((q,i)=>'<div class="row" style="cursor:pointer" data-pi="'+i+'"><span><span style="color:'+pcol(q)+'">●</span> '+pname(i)+' · '+q.t+'</span><span>'+num(q.a)+' UA · '+q.moons.length+' lunas</span></div>').join(''):'')+extrasHTML(s);
 }
